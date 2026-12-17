@@ -12,7 +12,7 @@ Two independent uniform private messages are transmitted over a finite, determin
 
 ### Abstract
 
-How accurately can an algorithm estimate a weighted sum of rates when it knows the sum capacity and has an optimal code? For a class of one-sided channels, we determine the optimal error scale even when the estimator chooses the weight. We also study outer bounds when the algorithm knows in advance that the individual and sum constraints leave a strict gap. For every uniform sequence of effective compact outer bounds, some channels force every stage to retain the entire bounding polygon. A positive fraction of that polygon lies outside capacity. This limits uniform single-letter characterizations under explicit effectiveness assumptions.
+How accurately can an algorithm estimate a weighted sum of rates when it knows the sum capacity and has an optimal code? For a class of one-sided channels, we determine the optimal error scale even when the estimator chooses the weight. We also study outer bounds when the algorithm knows in advance that the individual and sum constraints leave a strict gap. For every uniform sequence of effective compact outer bounds, some channels force every stage to retain the entire bounding polygon. From the program generating the bounds, one can compute a positive lower bound on the fraction of the polygon outside capacity. This limits uniform single-letter characterizations under explicit effectiveness assumptions.
 
 ### Setting for Theorems 1 and 3
 
@@ -27,7 +27,7 @@ $$
 
 ### Theorem 1 · Optimal error scale
 
-Suppose a deterministic algorithm always returns rational numbers $0<t<1$, $v$ and $e\ge 0$ satisfying $|s_W(t)-v|\le e$. The algorithm may choose the weight and take an additional integer parameter $j\ge 0$. For each such algorithm there exist $c>0$, an integer $m_0$ and a family of promised inputs $W_m$ such that for every $m\ge m_0$ and every $j$,
+Suppose a deterministic algorithm always returns rational numbers $0<t<1$, $v$ and $e\ge 0$ satisfying $|s_W(t)-v|\le e$. The algorithm may choose the weight and take an additional integer parameter $j\ge 0$. From the algorithm one can compute a positive rational $c$, an integer $m_0$ and a family of promised inputs $W_m$ such that for every $m\ge m_0$ and every $j$,
 
 $$
 s_{W_m}(t)+2cm\,w(t)\le L_{W_m}(t)\le v+e,\qquad e\ge cm\,w(t).
@@ -47,7 +47,7 @@ $$
 
 Under the **strict promise**, the supplied code attains $(C-m,m)$ and the input is guaranteed to satisfy $P=(A_0,C-A_0)\notin\mathcal C(W)$. No numerical lower bound on the gap is supplied.
 
-Even on this restricted class, no uniform effective compact formula gives the capacity region. This excludes single-letter descriptions with effectively closed information constraints and computably bounded auxiliary alphabets and block lengths.
+Theorem 1 continues to hold under this promise. Even on this restricted class, no uniform effective compact formula gives the capacity region. This excludes single-letter descriptions with computable continuous rate maps, effectively closed information constraints and computably bounded auxiliary alphabets and block lengths.
 
 Suppose a uniform procedure on the restricted class produces effective compact outer regions $\mathcal O_j(W)$, or effective compact upper bounds $M_j$ on $s_W(t_j)$ at rational weights $0<t_j<1$ of its choice, or both. There is a family satisfying the strict promise on which, for all sufficiently large $m$ and every $j\ge 0$, the respective outputs satisfy
 
@@ -55,18 +55,18 @@ $$
 \Pi_W\subseteq\mathcal O_j(W),\qquad M_j\ge L_W(t_j).
 $$
 
-For a constant $c>0$ depending only on the procedure, the same family satisfies $L_W(t)-s_W(t)\ge 2cm\,w(t)$ for every $0<t<1$. With Hausdorff and point-to-set distances taken in the maximum norm,
+The family and a positive rational $c$ can be computed from the procedure. The same family satisfies $L_W(t)-s_W(t)\ge 2cm\,w(t)$ for every $0<t<1$. With Hausdorff and point-to-set distances taken in the maximum norm,
 
 $$
 d_H(\Pi_W,\mathcal C(W))=d(P,\mathcal C(W))\ge 2cm/3,\qquad
 \operatorname{area}(\Pi_W\setminus\mathcal C(W))\ge 2c^2m^2.
 $$
 
-## Part II · Exact Capacity Regions and a Noncomputable Han–Kobayashi Threshold
+## Part II · A Noncomputable Han–Kobayashi Threshold and Approximation in Every Direction
 
 ### Abstract
 
-A finite two-sided deterministic channel can have a known integer sum capacity with a unique one-use maximizer while its largest symmetric rate has the Turing degree of the halting problem. We give the entire capacity region for a family of such channels. One additional point suffices beyond the private single-letter region. A critical weight separates directions where one letter is exact from directions where every finite Han–Kobayashi order falls short. We also characterize the computability degrees of sum capacities for finite deterministic interference channels.
+On a fixed finite deterministic channel, every computable budget of Han–Kobayashi orders eventually fails to attain a prescribed effectively vanishing accuracy in any positive direction, after normalization by the smaller weight. The obstruction extends to compact inner sets whose support values admit uniform strict upper tests. Other channels exhibit three ranges of computational complexity for weighted sums or a strictly curved boundary of prescribed degree. On a separate channel with a known integer sum capacity, a critical weight separates the directions where one letter suffices from those where every finite order falls short.
 
 ### Theorem 1 · One table, varying direction
 
@@ -91,16 +91,40 @@ $$
 
 In that case no finite order attains the largest symmetric rate.
 
-### Sum-capacity degrees
+### Theorem 2 · Sum-capacity degrees
 
 Every computably enumerable Turing degree occurs as the degree of the sum capacity of a single finite deterministic selector. Such a selector can have a pentagonal capacity region of that same degree. Conversely, the sum capacity of every finite deterministic interference channel has the degree of a computably enumerable set.
+
+### Theorem 3 · Simultaneous normalized approximation
+
+For a nonempty compact rate set $K$, let $H_K(t)$ be the maximum of $tx+(1-t)y$ over $(x,y)\in K$. Write $\sigma(t)=\min(t,1-t)$. A nonnegative tolerance sequence $\varepsilon_j$ is effectively null if a computable $N(i)$ guarantees $\varepsilon_j\le 2^{-i}$ for all $j\ge N(i)$.
+
+There is a fixed finite deterministic channel with capacity region $Q$ for which the following holds. Let $K_j\subseteq Q$ be nonempty compact sets such that $H_{K_j}(t)<r$ is uniformly recognizable for $j$ and rational $t\in[0,1]$, $r$. For every effectively null tolerance, all sufficiently large $j$ satisfy
+
+$$
+\min_{0<t<1}\frac{H_Q(t)-H_{K_j}(t)}{\sigma(t)}>\varepsilon_j.
+$$
+
+In particular, for every total computable order budget $u(j)\ge 1$, eventually the following inequality holds simultaneously for every real $\lambda>0$. Here the support functions refer to this channel.
+
+$$
+h(\lambda)-\max_{1\le n\le u(j)}h_n(\lambda)>\min(1,\lambda)\varepsilon_j.
+$$
+
+### Theorem 4 · Three ranges of weights
+
+For any two computably enumerable Turing degrees $d_1,d_2$, there is a fixed channel and there are breakpoints $0<L<1<R$ such that for every computable $\lambda>0$, the degree of $h(\lambda)$ is $d_2$ below $L$, the join $d_1\vee d_2$ on $[L,R]$, and $d_1$ above $R$. The region, sum capacity and largest symmetric rate all have the join degree.
+
+### Theorem 5 · A curved boundary of prescribed degree
+
+For every computably enumerable degree, there is a finite channel on which the unique optimizer for $\lambda\ge 1$ traces a strictly concave arc. The region, sum capacity, largest symmetric rate and $h(\lambda)$ at every computable $\lambda\ge 1$ all have the prescribed degree.
 
 ## Signed timestamps for the manuscript PDFs
 
 | Manuscript | Sectigo response | Signed time (UTC) |
 | --- | --- | --- |
-| Part I | [Part-I.tsr](Part-I.tsr) | 2026-12-17 13:53:45 |
-| Part II | [Part-II.tsr](Part-II.tsr) | 2026-12-17 12:20:35 |
+| Part I | [Part-I.tsr](Part-I.tsr) | 2026-12-17 14:06:59 |
+| Part II | [Part-II.tsr](Part-II.tsr) | 2026-12-17 14:07:02 |
 
 Each response binds the SHA-256 digest of a private manuscript PDF. The responses do not timestamp this README or establish authorship, priority or correctness. Comparing the statements here with the timestamped manuscripts requires access to the original PDFs.
 
@@ -109,8 +133,8 @@ To inspect the responses and verify the signed digests with OpenSSL 3, obtain th
 ~~~sh
 openssl ts -reply -in Part-I.tsr -text
 openssl ts -reply -in Part-II.tsr -text
-openssl ts -verify -in Part-I.tsr -digest 6a20b8b3fe1ad04ae017fb0372b61adaf01799ce3929d22d26758767279a16f9 -CAfile USERTrust-RSA.pem -attime 1797515625
-openssl ts -verify -in Part-II.tsr -digest 91d843ee33ec5389a632b17b2ce88ef0ea2eb1ba3ebdf0f33913945d896ea395 -CAfile USERTrust-RSA.pem -attime 1797510035
+openssl ts -verify -in Part-I.tsr -digest 871d66e331c83b46246aac471dd8f21a3a5b6fd6f210be00294860b1fee7f3f3 -CAfile USERTrust-RSA.pem -attime 1797516419
+openssl ts -verify -in Part-II.tsr -digest 71bb3dfafa421fd386b25d07b06cf015ab30950b0912429ee9ba5a3ed1919470 -CAfile USERTrust-RSA.pem -attime 1797516422
 ~~~
 
 With access to an original PDF, replace the corresponding `-digest` argument and hex value with `-data Part-I.pdf` or `-data Part-II.pdf` to check the file directly.
