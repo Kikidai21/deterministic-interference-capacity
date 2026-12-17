@@ -66,7 +66,7 @@ $$
 
 ### Abstract
 
-On a fixed finite deterministic channel, every computable budget of Han–Kobayashi orders eventually fails to attain a prescribed effectively vanishing accuracy in any positive direction, after normalization by the smaller weight. For a family of polygonal regions we determine the full interval of minimum normalized losses at each fixed error in a vertex parameter. Every value in the interval is attained by a single rate pair. The obstruction extends to compact inner sets whose support values admit uniform strict upper tests. Other channels exhibit three ranges of computational complexity for weighted sums or a strictly curved boundary of prescribed degree. On a separate channel with a known integer sum capacity, a critical weight separates the directions where one letter suffices from those where every finite order falls short.
+For a channel with a known integer sum capacity, a noncomputable critical weight separates one-letter exactness from failure at every finite Han–Kobayashi order. We determine the full capacity region and how much of the critical face each order attains. On another fixed channel, every computable order budget eventually misses any prescribed effectively vanishing tolerance simultaneously in all positive directions, with loss normalized by the smaller weight. We give the exact range of minimum normalized losses at each vertex estimation error. We also prescribe the computational degrees of weighted sums, exhibit a strictly concave boundary arc and classify the possible sets of exact orders.
 
 ### Theorem 1 · One table, varying direction
 
@@ -139,12 +139,28 @@ For any two computably enumerable Turing degrees $d_1,d_2$, there is a fixed cha
 
 For every computably enumerable degree, there is a finite channel on which the unique optimizer for $\lambda\ge 1$ traces a strictly concave arc. The region, sum capacity, largest symmetric rate and $h(\lambda)$ at every computable $\lambda\ge 1$ all have the prescribed degree.
 
+### Theorem 10 · Finite-order coverage of the critical face
+
+Write $\mathcal H_n$ for the normalized order-$n$ Han–Kobayashi region with coded time sharing. For $G$ in Theorem 1, let $r_n$ be the largest $m\le n$ with $\mathcal H_m(G)=\mathcal C(G)$, or zero if none exists. Then
+
+$$
+\mathcal H_n(G)\cap[M,H]=\{M+t(H-M):0\le t\le r_n/n\}.
+$$
+
+For each $\lambda>\lambda_c$, the orders attaining $h(\lambda)$ are exactly those attaining the whole region.
+
+### Theorem 18 · Exact orders across channels
+
+A set of positive integers, possibly empty, occurs as the set of Han–Kobayashi orders attaining sum capacity if and only if it is closed under addition. The same criterion holds for orders attaining the entire region.
+
+Even given the channel table and the correct integer sum capacity, it is undecidable whether any finite order attains that sum. Even given the table and the correct region as an integer polygon, it is undecidable whether any finite order attains that region. In each problem, when an exact order exists, no computable function of the table size bounds the least such order across all instances.
+
 ## Signed timestamps for the manuscript PDFs
 
 | Manuscript | Sectigo response | Signed time (UTC) |
 | --- | --- | --- |
 | Part I | [Part-I.tsr](Part-I.tsr) | 2026-12-17 14:06:59 |
-| Part II | [Part-II.tsr](Part-II.tsr) | 2026-12-17 14:59:29 |
+| Part II | [Part-II.tsr](Part-II.tsr) | 2026-12-17 15:10:13 |
 
 Each response binds the SHA-256 digest of a private manuscript PDF. The responses do not timestamp this README or establish authorship, priority or correctness. Comparing the statements here with the timestamped manuscripts requires access to the original PDFs.
 
@@ -154,7 +170,7 @@ To inspect the responses and verify the signed digests with OpenSSL 3, obtain th
 openssl ts -reply -in Part-I.tsr -text
 openssl ts -reply -in Part-II.tsr -text
 openssl ts -verify -in Part-I.tsr -digest 871d66e331c83b46246aac471dd8f21a3a5b6fd6f210be00294860b1fee7f3f3 -CAfile USERTrust-RSA.pem -attime 1797516419
-openssl ts -verify -in Part-II.tsr -digest 60996f16a202b41d2908659df8871bfa18f8bc5219150da2655f1e13cc1858f7 -CAfile USERTrust-RSA.pem -attime 1797519569
+openssl ts -verify -in Part-II.tsr -digest 7a4c792a52096e34895d68c75933bf1ab20faff37c96a4d15a304c58b7154d86 -CAfile USERTrust-RSA.pem -attime 1797520213
 ~~~
 
 With access to an original PDF, replace the corresponding `-digest` argument and hex value with `-data Part-I.pdf` or `-data Part-II.pdf` to check the file directly.
