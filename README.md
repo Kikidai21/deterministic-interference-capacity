@@ -1,6 +1,6 @@
 # Computability of Capacity Regions of Deterministic Interference Channels
 
-Research announcement · 17 December 2026
+Research announcement · Manuscript snapshot 2026-12-17
 
 This release contains abstracts and selected theorem statements from two manuscripts, together with signed RFC 3161 responses for the manuscript PDFs. The proofs and full manuscripts remain private.
 
@@ -12,7 +12,7 @@ Two independent uniform private messages are transmitted over a finite, determin
 
 ### Abstract
 
-How much can an algorithm infer about a capacity region if it already knows the exact sum capacity and a code attaining it? For a class of one-sided channels, we determine the optimal order of the error in weighted-sum estimation, even when the estimator chooses the weight. For any uniformly generated sequence of effective compact outer bounds, there are channels on which every bound retains the entire polygon given by the individual and sum limits. The gap from capacity grows with the logarithm of the second input alphabet size. This gives an obstruction to uniform single-letter characterizations under explicit effectiveness assumptions.
+How accurately can an algorithm estimate a weighted sum of rates when it knows the sum capacity and has an optimal code? For a class of one-sided channels, we determine the optimal error scale even when the estimator chooses the weight. We also study outer bounds when the algorithm knows in advance that the individual and sum constraints leave a strict gap. For every uniform sequence of effective compact outer bounds, some channels force every stage to retain the entire bounding polygon. A positive fraction of that polygon lies outside capacity. This limits uniform single-letter characterizations under explicit effectiveness assumptions.
 
 ### Setting for Theorems 1 and 3
 
@@ -39,15 +39,28 @@ Conversely, at any prescribed rational weight $0<t<1$, a uniform estimator on th
 
 An effective compact formula represents a region as the image under a computable continuous map of a nonempty effectively closed subset of an effectively compact space. Uniformity requires generating the description from the input.
 
-No such uniform formula gives the capacity region on this class. In particular, this excludes single-letter formulas with effectively closed information constraints and computably bounded auxiliary alphabets or block lengths.
-
-For every uniform sequence of effective compact outer regions $\mathcal O_j(W)$, there is a family as above on which every stage contains the full polygon
+Consider the polygon
 
 $$
 \Pi_W=\{(R_1,R_2)\in\mathbb R_{\ge 0}^2:R_1\le A_0,\ R_2\le m,\ R_1+R_2\le C\}.
 $$
 
-Yet $L_W(t)-s_W(t)\ge 2cm\,w(t)$ for all $0<t<1$, with $c>0$ depending only on the procedure.
+Under the **strict promise**, the supplied code attains $(C-m,m)$ and the input is guaranteed to satisfy $P=(A_0,C-A_0)\notin\mathcal C(W)$. No numerical lower bound on the gap is supplied.
+
+Even on this restricted class, no uniform effective compact formula gives the capacity region. This excludes single-letter descriptions with effectively closed information constraints and computably bounded auxiliary alphabets and block lengths.
+
+Suppose a uniform procedure on the restricted class produces effective compact outer regions $\mathcal O_j(W)$, or effective compact upper bounds $M_j$ on $s_W(t_j)$ at rational weights $0<t_j<1$ of its choice, or both. There is a family satisfying the strict promise on which, for all sufficiently large $m$ and every $j\ge 0$, the respective outputs satisfy
+
+$$
+\Pi_W\subseteq\mathcal O_j(W),\qquad M_j\ge L_W(t_j).
+$$
+
+For a constant $c>0$ depending only on the procedure, the same family satisfies $L_W(t)-s_W(t)\ge 2cm\,w(t)$ for every $0<t<1$. With Hausdorff and point-to-set distances taken in the maximum norm,
+
+$$
+d_H(\Pi_W,\mathcal C(W))=d(P,\mathcal C(W))\ge 2cm/3,\qquad
+\operatorname{area}(\Pi_W\setminus\mathcal C(W))\ge 2c^2m^2.
+$$
 
 ## Part II · Exact Capacity Regions and a Noncomputable Han–Kobayashi Threshold
 
@@ -86,7 +99,7 @@ Every computably enumerable Turing degree occurs as the degree of the sum capaci
 
 | Manuscript | Sectigo response | Signed time (UTC) |
 | --- | --- | --- |
-| Part I | [Part-I.tsr](Part-I.tsr) | 2026-12-17 12:40:38 |
+| Part I | [Part-I.tsr](Part-I.tsr) | 2026-12-17 13:53:45 |
 | Part II | [Part-II.tsr](Part-II.tsr) | 2026-12-17 12:20:35 |
 
 Each response binds the SHA-256 digest of a private manuscript PDF. The responses do not timestamp this README or establish authorship, priority or correctness. Comparing the statements here with the timestamped manuscripts requires access to the original PDFs.
@@ -96,7 +109,7 @@ To inspect the responses and verify the signed digests with OpenSSL 3, obtain th
 ~~~sh
 openssl ts -reply -in Part-I.tsr -text
 openssl ts -reply -in Part-II.tsr -text
-openssl ts -verify -in Part-I.tsr -digest ad863f013c2d2b468145650a2b7dbf7351011728d95464db71a1f79f6484aa21 -CAfile USERTrust-RSA.pem -attime 1797511238
+openssl ts -verify -in Part-I.tsr -digest 6a20b8b3fe1ad04ae017fb0372b61adaf01799ce3929d22d26758767279a16f9 -CAfile USERTrust-RSA.pem -attime 1797515625
 openssl ts -verify -in Part-II.tsr -digest 91d843ee33ec5389a632b17b2ce88ef0ea2eb1ba3ebdf0f33913945d896ea395 -CAfile USERTrust-RSA.pem -attime 1797510035
 ~~~
 
