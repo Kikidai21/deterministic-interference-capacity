@@ -66,7 +66,7 @@ $$
 
 ### Abstract
 
-On a fixed finite deterministic channel, every computable budget of Han–Kobayashi orders eventually fails to attain a prescribed effectively vanishing accuracy in any positive direction, after normalization by the smaller weight. The obstruction extends to compact inner sets whose support values admit uniform strict upper tests. Other channels exhibit three ranges of computational complexity for weighted sums or a strictly curved boundary of prescribed degree. On a separate channel with a known integer sum capacity, a critical weight separates the directions where one letter suffices from those where every finite order falls short.
+On a fixed finite deterministic channel, every computable budget of Han–Kobayashi orders eventually fails to attain a prescribed effectively vanishing accuracy in any positive direction, after normalization by the smaller weight. For a family of polygonal regions we determine the full interval of minimum normalized losses at each fixed error in a vertex parameter. Every value in the interval is attained by a single rate pair. The obstruction extends to compact inner sets whose support values admit uniform strict upper tests. Other channels exhibit three ranges of computational complexity for weighted sums or a strictly curved boundary of prescribed degree. On a separate channel with a known integer sum capacity, a critical weight separates the directions where one letter suffices from those where every finite order falls short.
 
 ### Theorem 1 · One table, varying direction
 
@@ -93,29 +93,49 @@ In that case no finite order attains the largest symmetric rate.
 
 ### Theorem 2 · Sum-capacity degrees
 
-Every computably enumerable Turing degree occurs as the degree of the sum capacity of a single finite deterministic selector. Such a selector can have a pentagonal capacity region of that same degree. Conversely, the sum capacity of every finite deterministic interference channel has the degree of a computably enumerable set.
+Every computably enumerable Turing degree occurs as the degree of the sum capacity of a single finite deterministic selector. For each such degree, a selector has a pentagonal region of that degree with upper vertices $(a',k)$ and $(a,z)$, where $0 < a' < a$, $0 < z < k$, and $(k-z)/(a-a')$ lies in $(0,1)$. Here $a,a',k$ are computable, $z$ has the prescribed degree and $(a,z)$ uniquely maximizes the sum. Conversely, the sum capacity of every finite deterministic interference channel has the degree of a computably enumerable set.
 
-### Theorem 3 · Simultaneous normalized approximation
+### Theorem 3 · Exact loss range and simultaneous approximation
 
-For a nonempty compact rate set $K$, let $H_K(t)$ be the maximum of $tx+(1-t)y$ over $(x,y)\in K$. Write $\sigma(t)=\min(t,1-t)$. A nonnegative tolerance sequence $\varepsilon_j$ is effectively null if a computable $N(i)$ guarantees $\varepsilon_j\le 2^{-i}$ for all $j\ge N(i)$.
+For a nonempty compact rate set $K$, let $H_K(t)$ be the maximum of $tx+(1-t)y$ over $(x,y)\in K$. Write $\sigma(t)=\min(t,1-t)$. A nonnegative tolerance sequence $\varepsilon_j$ is effectively null if a computable $M(i)$ guarantees $\varepsilon_j\le 2^{-i}$ for all $j\ge M(i)$.
 
-There is a fixed finite deterministic channel with capacity region $Q$ for which the following holds. Let $K_j\subseteq Q$ be nonempty compact sets such that $H_{K_j}(t)<r$ is uniformly recognizable for $j$ and rational $t\in[0,1]$, $r$. For every effectively null tolerance, all sufficiently large $j$ satisfy
-
-$$
-\min_{0<t<1}\frac{H_Q(t)-H_{K_j}(t)}{\sigma(t)}>\varepsilon_j.
-$$
-
-In particular, for every total computable order budget $u(j)\ge 1$, eventually the following inequality holds simultaneously for every real $\lambda>0$. Here the support functions refer to this channel.
+For the parameters in Theorem 2 there is a finite channel whose region $Q$ is the downward closure in the nonnegative quadrant of the convex hull of $(A,B),(D,D),(B,A)$, where $A=a+k$, $B=a'+z$ and $D=a+z$. For every computable $t\in(0,1)$, $H_Q(t)$ has the degree of $z$. Put $u=A-D$, $v=D-B$, $d=v-u$ and $\alpha=u/(u+v)$. For nonempty compact $K\subseteq Q$ define
 
 $$
-h(\lambda)-\max_{1\le n\le u(j)}h_n(\lambda)>\min(1,\lambda)\varepsilon_j.
+g_t(q)=\min\left\{q-a,\frac{q-(1-\sigma(t))A}{\sigma(t)}-a'\right\},\qquad
+E(K)=z-\max_{1/4\le t\le 3/4}g_t(H_K(t)).
 $$
 
-### Theorem 4 · Three ranges of weights
+$$
+L(K)=\min_{0 < t < 1}\frac{H_Q(t)-H_K(t)}{\sigma(t)}.
+$$
+
+The attainable pairs $(e,\ell)=(E(K),L(K))$ are exactly those with $0\le e\le A+B$ and
+
+$$
+e+d\min\left\{1,\frac{\max(0,e-B)}{u}\right\}
+\le\ell\le e+\min\left\{d,\frac{ve}{u+e}\right\}.
+$$
+
+Every pair is attained both by a singleton and by its downward closure.
+
+For one choice of $z$ of halting degree, let $K_j\subseteq Q$ be any sequence of nonempty compact sets such that $H_{K_j}(t) < r$ is uniformly recognizable in $j$ and rational $t\in[0,1]$, $r$. For every effectively null tolerance, $L(K_j)>\varepsilon_j$ for all sufficiently large $j$.
+
+In particular, for every total computable order budget $N(j)\ge 1$, eventually the following inequality holds simultaneously for every real $\lambda>0$. Here the support functions refer to this channel.
+
+$$
+h(\lambda)-\max_{1\le n\le N(j)}h_n(\lambda)>\min(1,\lambda)\varepsilon_j.
+$$
+
+### Corollary 4 · Optimal linear comparison
+
+For each fixed $Q$, the best linear bounds are $E(K)\le L(K)\le E(K)/\alpha$. If $E(K)>0$, then $L(K) < E(K)/\alpha < 4E(K)$.
+
+### Theorem 5 · Three ranges of weights
 
 For any two computably enumerable Turing degrees $d_1,d_2$, there is a fixed channel and there are breakpoints $0<L<1<R$ such that for every computable $\lambda>0$, the degree of $h(\lambda)$ is $d_2$ below $L$, the join $d_1\vee d_2$ on $[L,R]$, and $d_1$ above $R$. The region, sum capacity and largest symmetric rate all have the join degree.
 
-### Theorem 5 · A curved boundary of prescribed degree
+### Theorem 6 · A curved boundary of prescribed degree
 
 For every computably enumerable degree, there is a finite channel on which the unique optimizer for $\lambda\ge 1$ traces a strictly concave arc. The region, sum capacity, largest symmetric rate and $h(\lambda)$ at every computable $\lambda\ge 1$ all have the prescribed degree.
 
@@ -124,7 +144,7 @@ For every computably enumerable degree, there is a finite channel on which the u
 | Manuscript | Sectigo response | Signed time (UTC) |
 | --- | --- | --- |
 | Part I | [Part-I.tsr](Part-I.tsr) | 2026-12-17 14:06:59 |
-| Part II | [Part-II.tsr](Part-II.tsr) | 2026-12-17 14:07:02 |
+| Part II | [Part-II.tsr](Part-II.tsr) | 2026-12-17 14:59:29 |
 
 Each response binds the SHA-256 digest of a private manuscript PDF. The responses do not timestamp this README or establish authorship, priority or correctness. Comparing the statements here with the timestamped manuscripts requires access to the original PDFs.
 
@@ -134,7 +154,7 @@ To inspect the responses and verify the signed digests with OpenSSL 3, obtain th
 openssl ts -reply -in Part-I.tsr -text
 openssl ts -reply -in Part-II.tsr -text
 openssl ts -verify -in Part-I.tsr -digest 871d66e331c83b46246aac471dd8f21a3a5b6fd6f210be00294860b1fee7f3f3 -CAfile USERTrust-RSA.pem -attime 1797516419
-openssl ts -verify -in Part-II.tsr -digest 71bb3dfafa421fd386b25d07b06cf015ab30950b0912429ee9ba5a3ed1919470 -CAfile USERTrust-RSA.pem -attime 1797516422
+openssl ts -verify -in Part-II.tsr -digest 60996f16a202b41d2908659df8871bfa18f8bc5219150da2655f1e13cc1858f7 -CAfile USERTrust-RSA.pem -attime 1797519569
 ~~~
 
 With access to an original PDF, replace the corresponding `-digest` argument and hex value with `-data Part-I.pdf` or `-data Part-II.pdf` to check the file directly.
