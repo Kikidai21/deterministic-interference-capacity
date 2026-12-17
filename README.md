@@ -160,7 +160,7 @@ Even given the channel table and the correct integer sum capacity, it is undecid
 | Manuscript | Sectigo response | Signed time (UTC) |
 | --- | --- | --- |
 | Part I | [Part-I.tsr](Part-I.tsr) | 2026-12-17 14:06:59 |
-| Part II | [Part-II.tsr](Part-II.tsr) | 2026-12-17 15:10:13 |
+| Part II | [Part-II.tsr](Part-II.tsr) | 2026-12-17 15:53:33 |
 
 Each response binds the SHA-256 digest of a private manuscript PDF. The responses do not timestamp this README or establish authorship, priority or correctness. Comparing the statements here with the timestamped manuscripts requires access to the original PDFs.
 
@@ -170,7 +170,7 @@ To inspect the responses and verify the signed digests with OpenSSL 3, obtain th
 openssl ts -reply -in Part-I.tsr -text
 openssl ts -reply -in Part-II.tsr -text
 openssl ts -verify -in Part-I.tsr -digest 871d66e331c83b46246aac471dd8f21a3a5b6fd6f210be00294860b1fee7f3f3 -CAfile USERTrust-RSA.pem -attime 1797516419
-openssl ts -verify -in Part-II.tsr -digest 7a4c792a52096e34895d68c75933bf1ab20faff37c96a4d15a304c58b7154d86 -CAfile USERTrust-RSA.pem -attime 1797520213
+openssl ts -verify -in Part-II.tsr -digest f5a296f8f2c0430f6701637e86940fcf889437480a2a6f0abd3242dd868ae4d6 -CAfile USERTrust-RSA.pem -attime 1797522813
 ~~~
 
 With access to an original PDF, replace the corresponding `-digest` argument and hex value with `-data Part-I.pdf` or `-data Part-II.pdf` to check the file directly.
